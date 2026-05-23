@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Child Safeguarding: A Clinical Guide for GPs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0369a1', /* Sky 700 - Medical Blue */
+                        primaryLight: '#e0f2fe',
+                        secondary: '#475569', /* Slate 600 */
+                        background: '#f8fafc', /* Slate 50 */
+                        card: '#ffffff',
+                        accent: '#ea580c', /* Orange 600 - Warnings */
+                        danger: '#dc2626', /* Red 600 - Red Flags */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .section-hidden { display: none; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-64 bg-primary text-white flex flex-col shadow-xl z-20">
+        <div class="p-6 border-b border-primaryLight/20">
+            <h1 class="text-2xl font-bold leading-tight">Child Safeguarding</h1>
+            <p class="text-sm text-primaryLight mt-2">UK Clinical Guide for GPs</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li><button onclick="nav('overview')" class="w-full text-left px-6 py-3 hover:bg-white/10 transition-colors nav-btn" id="btn-overview">📊 Overview & Basics</button></li>
+                <li><button onclick="nav('law')" class="w-full text-left px-6 py-3 hover:bg-white/10 transition-colors nav-btn" id="btn-law">⚖️ Law & System</button></li>
+                <li><button onclick="nav('thresholds')" class="w-full text-left px-6 py-3 hover:bg-white/10 transition-colors nav-btn" id="btn-thresholds">🚦 Thresholds & MASH</button></li>
+                <li><button onclick="nav('clinical')" class="w-full text-left px-6 py-3 hover:bg-white/10 transition-colors nav-btn" id="btn-clinical">🚨 Red Flags & Practice</button></li>
+                <li><button onclick="nav('resources')" class="w-full text-left px-6 py-3 hover:bg-white/10 transition-colors nav-btn" id="btn-resources">🗺️ Body Maps & Resources</button></li>
+            </ul>
+        </div>
+        <div class="p-4 border-t border-primaryLight/20 text-xs text-primaryLight text-center">
+            Evidence-Based Framework<br>UK Working Together 2023
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-background p-8 relative">
+        
+        <!-- SECTION 1: OVERVIEW & BASICS -->
+        <section id="overview" class="max-w-5xl mx-auto space-y-6">
+            <header class="mb-8 border-b pb-4">
+                <h2 class="text-3xl font-bold text-primary">Overview & Definitions</h2>
+                <p class="text-secondary mt-2 text-lg">Understanding the fundamental principles of child protection for medical professionals.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-card p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-4xl mb-4">👶</div>
+                    <h3 class="text-xl font-semibold mb-2">What is Safeguarding?</h3>
+                    <p class="text-sm text-gray-600 mb-4">
+                        Safeguarding and promoting the welfare of children means:
+                    </p>
+                    <ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+                        <li>Protecting children from maltreatment.</li>
+                        <li>Preventing impairment of children's mental and physical health or development.</li>
+                        <li>Ensuring children grow up in circumstances consistent with the provision of safe and effective care.</li>
+                        <li>Taking action to enable all children to have the best outcomes.</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-2">Child Protection vs. Safeguarding</h3>
+                    <p class="text-sm text-gray-600 mb-3">
+                        <strong>Safeguarding</strong> is the broad umbrella term for promoting welfare and preventing harm.
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        <strong>Child Protection</strong> is a subset of safeguarding. It refers to the specific activities undertaken to protect specific children who are suffering, or are likely to suffer, <em>significant harm</em>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-primary p-6 mt-6 rounded-r-xl">
+                <h3 class="text-lg font-bold text-primary mb-2">The GP's Core Responsibility</h3>
+                <p class="text-sm text-gray-700">
+                    As a clinician, you are uniquely positioned to identify early signs of abuse or neglect. You have a statutory duty to act. <strong>Doing nothing is not an option.</strong> If you have concerns, discuss them with your safeguarding lead or refer directly to local children's social care. Information sharing is critical; GDPR does not prevent sharing information to protect a child from harm.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LAW & SYSTEM -->
+        <section id="law" class="section-hidden max-w-5xl mx-auto space-y-6">
+            <header class="mb-8 border-b pb-4">
+                <h2 class="text-3xl font-bold text-primary">The Law & Social System</h2>
+                <p class="text-secondary mt-2 text-lg">The legislative framework and the structure of UK child welfare.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Legislation -->
+                <div class="bg-card p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4 text-primary border-b pb-2">Key Legislation</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Children Act 1989</h4>
+                            <p class="text-sm text-gray-600 mt-1">The foundational law. Introduces the <strong>Paramountcy Principle</strong>.</p>
+                            <ul class="text-sm mt-2 space-y-1 pl-4 border-l-2 border-gray-200">
+                                <li><strong>Section 17:</strong> Duty of Local Authority (LA) to safeguard and promote welfare of "Children in Need".</li>
+                                <li><strong>Section 47:</strong> Duty of LA to investigate suspected "Significant Harm".</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Working Together (2023)</h4>
+                            <p class="text-sm text-gray-600 mt-1">Statutory guidance detailing how organisations must work together to safeguard children.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welfare System -->
+                <div class="bg-card p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4 text-primary border-b pb-2">Social & Welfare Structure</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <h4 class="font-bold text-gray-800">Foster Care & Looked After Children (LAC)</h4>
+                            <p class="text-sm text-gray-600 mt-1">A child is 'Looked After' if they are in LA care for >24 hours. Placements include foster care, residential homes, or kinship care. <em>GPs must flag LAC status as these children have high health needs.</em></p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <h4 class="font-bold text-gray-800">Information Sharing</h4>
+                            <p class="text-sm text-gray-600 mt-1">The public interest in safeguarding children overrides the duty of confidentiality. Always document your rationale.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THRESHOLDS & MASH -->
+        <section id="thresholds" class="section-hidden max-w-5xl mx-auto space-y-6">
+            <header class="mb-8 border-b pb-4">
+                <h2 class="text-3xl font-bold text-primary">Interventions, Thresholds & MASH</h2>
+                <p class="text-secondary mt-2 text-lg">Understanding levels of need and navigating the referral process.</p>
+            </header>
+
+            <div class="bg-card p-6 rounded-xl shadow-sm mb-6">
+                <h3 class="text-xl font-semibold mb-4 text-center">Interactive Threshold Model</h3>
+                <p class="text-sm text-center text-gray-500 mb-6">Click a level to view clinical presentation and GP actions.</p>
+                
+                <div class="flex flex-col-reverse gap-2 max-w-2xl mx-auto">
+                    <button onclick="showThreshold(1)" class="w-full p-4 rounded-b-lg bg-green-100 hover:bg-green-200 border-2 border-green-300 font-bold text-green-800 transition-colors">Level 1: Universal Needs</button>
+                    <button onclick="showThreshold(2)" class="w-full p-4 bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-300 font-bold text-yellow-800 transition-colors">Level 2: Additional Needs (Early Help)</button>
+                    <button onclick="showThreshold(3)" class="w-full p-4 bg-orange-100 hover:bg-orange-200 border-2 border-orange-300 font-bold text-orange-800 transition-colors">Level 3: Complex Needs (Child in Need - Sec 17)</button>
+                    <button onclick="showThreshold(4)" class="w-full p-4 rounded-t-lg bg-red-100 hover:bg-red-200 border-2 border-red-300 font-bold text-red-800 transition-colors">Level 4: Acute/Child Protection (Significant Harm - Sec 47)</button>
+                </div>
+
+                <div id="threshold-details" class="mt-6 p-6 rounded-lg bg-gray-50 border border-gray-200 min-h-[200px]">
+                    <div class="text-center text-gray-400 mt-10">Select a level above to view details, GP actions, and referral pathways.</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-card p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-semibold mb-3 text-primary">What is MASH?</h3>
+                    <p class="text-sm text-gray-700 mb-3">The <strong>Multi-Agency Safeguarding Hub (MASH)</strong> is the single point of contact for all safeguarding concerns. It co-locates professionals from Health, Social Care, Police, and Education.</p>
+                    <div class="bg-blue-50 p-4 rounded text-sm text-blue-900 font-medium">GP Action: If you suspect Level 3 or 4 needs, submit a referral form directly to your local MASH team.</div>
+                </div>
+                <div class="bg-card p-6 rounded-xl shadow-sm flex flex-col items-center">
+                    <h3 class="text-xl font-semibold mb-1 text-center w-full">Typical MASH Referral Outcomes</h3>
+                    <div class="chart-container"><canvas id="referralChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: RED FLAGS & PRACTICE -->
+        <section id="clinical" class="section-hidden max-w-5xl mx-auto space-y-6">
+            <header class="mb-8 border-b pb-4">
+                <h2 class="text-3xl font-bold text-danger">Clinical Red Flags & GP Practice</h2>
+                <p class="text-secondary mt-2 text-lg">Identifying maltreatment and enhancing primary care systems.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Identifying Abuse (Click to expand)</h3>
+                    
+                    <div class="bg-card rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <button onclick="toggleAccordion('acc-physical')" class="w-full text-left p-4 font-bold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                            <span>Physical Abuse & Injury Patterns</span><span class="text-gray-400">▼</span>
+                        </button>
+                        <div id="acc-physical" class="p-4 hidden text-sm text-gray-700 space-y-2 border-t">
+                            <p><strong>TEN-4 FACESp Rule:</strong> Bruising in any of these areas is highly suspicious in children under 4.</p>
+                            <ul class="list-disc pl-5">
+                                <li><strong>T</strong>orso, <strong>E</strong>ars, <strong>N</strong>eck</li>
+                                <li><strong>4</strong> months or younger (any bruise)</li>
+                                <li><strong>F</strong>renulum, <strong>A</strong>ngle of jaw, <strong>C</strong>heeks, <strong>E</strong>yelids, <strong>S</strong>clera</li>
+                                <li><strong>p</strong>atterned injuries</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <button onclick="toggleAccordion('acc-neglect')" class="w-full text-left p-4 font-bold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                            <span>Neglect (Most Common Form in UK)</span><span class="text-gray-400">▼</span>
+                        </button>
+                        <div id="acc-neglect" class="p-4 hidden text-sm text-gray-700 space-y-2 border-t">
+                            <p>Neglect is the persistent failure to meet basic physical/psychological needs.</p>
+                            <ul class="list-disc pl-5">
+                                <li>Faltering growth / unexplained weight loss.</li>
+                                <li>"Was Not Brought" (WNB) - missing critical medical appointments.</li>
+                                <li>Severe, untreated dental caries.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-primaryLight p-6 rounded-xl border border-blue-200 text-sm">
+                    <h3 class="text-lg font-bold text-primary mb-3">How GPs Can Improve Practice</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-2">
+                            <span class="text-lg">❌</span>
+                            <div><strong>'Was Not Brought':</strong> Change DNAs (Did Not Attend) to WNBs for children. Parents fail to bring them.</div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-lg">👨‍👩‍👧</span>
+                            <div><strong>Think Family:</strong> When treating adults with mental health crises, substance abuse, or domestic violence, always ask: <em>"Are there children at home?"</em></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BODY MAPS & RESOURCES -->
+        <section id="resources" class="section-hidden max-w-5xl mx-auto space-y-6">
+            <header class="mb-8 border-b pb-4">
+                <h2 class="text-3xl font-bold text-primary">Body Maps & Clinical Resources</h2>
+                <p class="text-secondary mt-2 text-lg">Essential tools for accurately documenting suspected non-accidental injuries.</p>
+            </header>
+
+            <div class="bg-blue-50 border-l-4 border-primary p-6 rounded-r-xl mb-6 text-sm text-gray-700">
+                <h3 class="text-lg font-bold text-primary mb-2">The Importance of Body Maps</h3>
+                <p class="mb-2">When a child presents with bruising, marks, or injuries that raise safeguarding concerns (such as patterns fitting the TEN-4 FACESp rule), accurate documentation is critical. Text descriptions alone are often insufficient for subsequent pediatric, social care, or police investigations.</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Always use a standardized body map to mark the exact location, size, and shape of injuries.</li>
+                    <li>Clearly label left/right and front/back.</li>
+                    <li>Do not attempt to 'date' bruises by colour (evidence shows this is unreliable). Document exactly what you see.</li>
+                </ul>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Whittington NHS Link -->
+                <a href="https://www.whittington.nhs.uk/default.asp?c=38594" target="_blank" rel="noopener noreferrer" class="block group">
+                    <div class="bg-card p-6 rounded-xl shadow-sm border border-gray-200 hover:border-primary hover:shadow-md transition-all h-full flex flex-col">
+                        <div class="text-4xl mb-3">🗺️</div>
+                        <h3 class="text-xl font-bold text-gray-800 group-hover:text-primary transition-colors">Whittington Health NHS Trust</h3>
+                        <h4 class="text-md font-semibold text-gray-600 mb-2">Child Protection Body Maps</h4>
+                        <p class="text-sm text-gray-500 mb-4 flex-1">Access standardized clinical body map templates provided by Whittington Health. These can be printed and added to the patient's clinical record to thoroughly document physical signs of abuse.</p>
+                        <div class="text-primary text-sm font-bold flex items-center gap-1">
+                            Access Body Maps <span aria-hidden="true">🔗</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Cambs & Peterborough Safeguarding Link -->
+                <a href="https://www.safeguardingcambspeterborough.org.uk/concerned/professionals-reporting-a-concern/" target="_blank" rel="noopener noreferrer" class="block group">
+                    <div class="bg-card p-6 rounded-xl shadow-sm border border-gray-200 hover:border-primary hover:shadow-md transition-all h-full flex flex-col">
+                        <div class="text-4xl mb-3">📝</div>
+                        <h3 class="text-xl font-bold text-gray-800 group-hover:text-primary transition-colors">Safeguarding Cambs & Peterborough</h3>
+                        <h4 class="text-md font-semibold text-gray-600 mb-2">Professionals Reporting a Concern</h4>
+                        <p class="text-sm text-gray-500 mb-4 flex-1">An example of a local Safeguarding Partnership portal. Access specific referral forms, guidance for professionals, and direct contact details for local MASH teams.</p>
+                        <div class="text-primary text-sm font-bold flex items-center gap-1">
+                            View Reporting Portal <span aria-hidden="true">🔗</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data for Thresholds
+        const thresholdData = {
+            1: {
+                title: "Level 1: Universal Needs",
+                color: "text-green-800",
+                bg: "bg-green-50",
+                border: "border-green-200",
+                desc: "Children making good overall progress. Needs are met by universal services (GPs, Health Visitors, Schools).",
+                clinical: "Routine vaccinations, minor acute illnesses, standard developmental checks.",
+                action: "Provide standard care, health promotion, and routine monitoring. No social care referral needed."
+            },
+            2: {
+                title: "Level 2: Early Help (Additional Needs)",
+                color: "text-yellow-800",
+                bg: "bg-yellow-50",
+                border: "border-yellow-200",
+                desc: "Vulnerable children showing early signs of unmet needs requiring targeted intervention.",
+                clinical: "Mild behavioural issues, missing some appointments, parental mental health starting to impact parenting.",
+                action: "Discuss with parents. Initiate 'Early Help Assessment' (EHA). Involve school nurse/health visitor."
+            },
+            3: {
+                title: "Level 3: Complex Needs (Child in Need)",
+                color: "text-orange-800",
+                bg: "bg-orange-50",
+                border: "border-orange-200",
+                desc: "Highly complex needs requiring multi-agency statutory intervention under Section 17 of the Children Act 1989.",
+                clinical: "Severe disability lacking support, escalating neglect, chronic poor hygiene, frequent 'Was Not Brought'.",
+                action: "Discuss with Safeguarding Lead. Make a formal referral to MASH/Social Care requesting Section 17 assessment."
+            },
+            4: {
+                title: "Level 4: Child Protection (Acute Risk)",
+                color: "text-red-800",
+                bg: "bg-red-50",
+                border: "border-red-200",
+                desc: "Child is suffering or is at risk of suffering Significant Harm. Triggers a Section 47 investigation.",
+                clinical: "Non-accidental injuries (TEN-4 FACESp), sexual abuse disclosures, severe starvation/neglect.",
+                action: "IMMEDIATE ACTION. Telephone referral to MASH/Police. Do not discharge if medically unsafe."
+            }
+        };
+
+        // Navigation Logic
+        function nav(sectionId) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('section-hidden'));
+            document.getElementById(sectionId).classList.remove('section-hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-white/20', 'border-l-4', 'border-white'));
+            document.getElementById('btn-' + sectionId).classList.add('bg-white/20', 'border-l-4', 'border-white');
+
+            if (sectionId === 'thresholds' && !chartRendered) {
+                renderChart();
+            }
+        }
+
+        // Accordion Logic
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Threshold Interaction
+        function showThreshold(level) {
+            const data = thresholdData[level];
+            const container = document.getElementById('threshold-details');
+            
+            container.className = `mt-6 p-6 rounded-lg border transition-all ${data.bg} ${data.border}`;
+            container.innerHTML = `
+                <h4 class="text-xl font-bold ${data.color} mb-3">${data.title}</h4>
+                <p class="text-sm text-gray-700 mb-4"><strong>Definition:</strong> ${data.desc}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <strong class="text-gray-800 text-sm border-b block pb-1 mb-2">Clinical Presentation</strong>
+                        <p class="text-sm text-gray-600">${data.clinical}</p>
+                    </div>
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <strong class="text-gray-800 text-sm border-b block pb-1 mb-2">GP Action Required</strong>
+                        <p class="text-sm text-gray-600 font-medium">${data.action}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chart.js Logic
+        let chartRendered = false;
+        function renderChart() {
+            const ctx = document.getElementById('referralChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['No Further Action', 'Early Help (Level 2)', 'Child In Need (Sec 17)', 'Child Protection (Sec 47)'],
+                    datasets: [{
+                        data: [25, 35, 30, 10],
+                        backgroundColor: ['#86efac', '#fde047', '#fdba74', '#fca5a5'],
+                        borderWidth: 1,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: "'Segoe UI', sans-serif", size: 11 }, boxWidth: 12 } },
+                        tooltip: { callbacks: { label: function(context) { return context.label + ': ~' + context.parsed + '%'; } } }
+                    },
+                    cutout: '60%'
+                }
+            });
+            chartRendered = true;
+        }
+
+        // Initialize App
+        nav('overview');
+    </script>
+</body>
+</html>
